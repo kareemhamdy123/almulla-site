@@ -809,7 +809,7 @@ async function handleSubmit(e) {
     formData.append('service', form.querySelector('select').value);
     formData.append('message', form.querySelector('textarea').value);
 
-    await fetch('https://script.google.com/macros/s/AKfycbwe67pFqw1gd0CGUVBqOIOqpw4c9l--F3i-SPi8w-Dlqal965AH-YmGg7w9ThsjXAAG/exec', {
+    await fetch('https://script.google.com/macros/s/AKfycbymAmx6YG-cG9tMwt6oPBUQkv4lETpSyWP2I4iDSB-9btIP9F592cmzX5PCE-wgHIyx/exec', {
       method: 'POST',
       mode: 'no-cors',
       body: formData
