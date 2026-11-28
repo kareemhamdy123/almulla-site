@@ -801,20 +801,18 @@ async function handleSubmit(e) {
   btn.textContent = 'جاري الإرسال...';
   btn.disabled = true;
 
-  const data = {
-    name:    form.querySelector('input[type="text"]').value,
-    phone:   form.querySelector('input[type="tel"]').value,
-    email:   form.querySelector('input[type="email"]').value,
-    service: form.querySelector('select').value,
-    message: form.querySelector('textarea').value,
-  };
-
   try {
+    const formData = new FormData();
+    formData.append('name',    form.querySelector('input[type="text"]').value);
+    formData.append('phone',   form.querySelector('input[type="tel"]').value);
+    formData.append('email',   form.querySelector('input[type="email"]').value);
+    formData.append('service', form.querySelector('select').value);
+    formData.append('message', form.querySelector('textarea').value);
+
     await fetch('https://script.google.com/macros/s/AKfycbwe67pFqw1gd0CGUVBqOIOqpw4c9l--F3i-SPi8w-Dlqal965AH-YmGg7w9ThsjXAAG/exec', {
       method: 'POST',
       mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
+      body: formData
     });
 
     document.getElementById('form-success').style.display = 'block';
