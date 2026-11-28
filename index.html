@@ -793,32 +793,61 @@ function filterProjects(cat, btn) {
 }
 
 // Form submit
+
 async function handleSubmit(e) {
   e.preventDefault();
+
   const form = e.target;
   const btn = form.querySelector('.form-submit');
+  const success = document.getElementById('form-success');
 
   btn.textContent = 'جاري الإرسال...';
   btn.disabled = true;
 
   try {
-    const formData = new FormData();
-    formData.append('name',    form.querySelector('input[type="text"]').value);
-    formData.append('phone',   form.querySelector('input[type="tel"]').value);
-    formData.append('email',   form.querySelector('input[type="email"]').value);
-    formData.append('service', form.querySelector('select').value);
-    formData.append('message', form.querySelector('textarea').value);
+    const formData = new URLSearchParams();
+
+    formData.append(
+      'name',
+      form.querySelector('input[type="text"]').value
+    );
+
+    formData.append(
+      'phone',
+      form.querySelector('input[type="tel"]').value
+    );
+
+    formData.append(
+      'email',
+      form.querySelector('input[type="email"]').value
+    );
+
+    formData.append(
+      'service',
+      form.querySelector('select').value
+    );
+
+    formData.append(
+      'message',
+      form.querySelector('textarea').value
+    );
 
     await fetch('https://script.google.com/macros/s/AKfycbymAmx6YG-cG9tMwt6oPBUQkv4lETpSyWP2I4iDSB-9btIP9F592cmzX5PCE-wgHIyx/exec', {
       method: 'POST',
       mode: 'no-cors',
-      body: formData
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: formData.toString()
     });
 
-    document.getElementById('form-success').style.display = 'block';
+    success.style.display = 'block';
     form.reset();
-  } catch (err) {
-    alert('حدث خطأ، حاول مرة أخرى');
+
+  } catch (error) {
+    alert('حدث خطأ أثناء إرسال الطلب. حاول مرة أخرى.');
+    console.error(error);
+
   } finally {
     btn.textContent = 'إرسال الطلب';
     btn.disabled = false;
